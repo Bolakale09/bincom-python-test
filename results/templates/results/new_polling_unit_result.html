@@ -1,0 +1,80 @@
+{% extends 'results/base.html' %}
+{% block content %}
+<h2>Enter Results for a New Polling Unit</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="lga_id">Local Government Area</label>
+    <select name="lga_id" id="lga_id" required>
+        <option value="">-- Select LGA --</option>
+        {% for lga in lgas %}
+        <option value="{{ lga.lga_id }}">{{ lga.lga_name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="ward_id">Ward</label>
+    <select name="ward_id" id="ward_id" required disabled>
+        <option value="">-- Select LGA first --</option>
+    </select>
+
+    <label for="pu_id">Polling Unit</label>
+    <select name="pu_id" id="pu_id" required disabled>
+        <option value="">-- Select Ward first --</option>
+    </select>
+
+    <label for="entered_by_user">Entered By</label>
+    <input type="text" name="entered_by_user" id="entered_by_user" placeholder="Your name">
+
+    <h3 style="margin-top:24px;">Party Scores</h3>
+    {% for party in parties %}
+    <div class="party-row">
+        <label for="party_{{ party.id }}">{{ party.partyname }} ({{ party.partyid }})</label>
+        <input type="number" min="0" name="party_{{ party.id }}" id="party_{{ party.id }}" placeholder="0">
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn">Save Results</button>
+</form>
+
+<script>
+const wardUrl = "{% url 'ajax_load_wards' %}";
+const puUrl = "{% url 'ajax_load_polling_units' %}";
+
+document.getElementById('lga_id').addEventListener('change', function () {
+    const lgaId = this.value;
+    const wardSelect = document.getElementById('ward_id');
+    const puSelect = document.getElementById('pu_id');
+    puSelect.innerHTML = '<option value="">-- Select Ward first --</option>';
+    puSelect.disabled = true;
+
+    if (!lgaId) {
+        wardSelect.innerHTML = '<option value="">-- Select LGA first --</option>';
+        wardSelect.disabled = true;
+        return;
+    }
+    fetch(wardUrl + '?lga_id=' + encodeURIComponent(lgaId))
+        .then(r => r.text())
+        .then(html => {
+            wardSelect.innerHTML = html;
+            wardSelect.disabled = false;
+        });
+});
+
+document.getElementById('ward_id').addEventListener('change', function () {
+    const wardId = this.value;
+    const puSelect = document.getElementById('pu_id');
+    if (!wardId) {
+        puSelect.innerHTML = '<option value="">-- Select Ward first --</option>';
+        puSelect.disabled = true;
+        return;
+    }
+    fetch(puUrl + '?ward_id=' + encodeURIComponent(wardId))
+        .then(r => r.text())
+        .then(html => {
+            puSelect.innerHTML = html;
+            puSelect.disabled = false;
+        });
+});
+</script>
+{% endblock %}

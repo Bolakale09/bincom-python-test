@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Bincom Election Results{% endblock %}</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; background:#f4f6f8; margin:0; padding:0; color:#222; }
+        header { background:#1F3864; color:#fff; padding:16px 24px; }
+        header h1 { margin:0; font-size:20px; }
+        nav { background:#28437c; padding:8px 24px; }
+        nav a { color:#fff; text-decoration:none; margin-right:20px; font-size:14px; }
+        nav a:hover { text-decoration:underline; }
+        .container { max-width:800px; margin:24px auto; background:#fff; padding:24px 28px; border-radius:6px; box-shadow:0 1px 4px rgba(0,0,0,0.1); }
+        select, input[type=number], input[type=text] { padding:6px 8px; border:1px solid #ccc; border-radius:4px; font-size:14px; }
+        label { font-weight:bold; display:block; margin-top:14px; margin-bottom:4px; font-size:13px; }
+        table { width:100%; border-collapse: collapse; margin-top:16px; }
+        th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #e2e2e2; font-size:14px; }
+        th { background:#eef1f6; }
+        .btn { background:#1F3864; color:#fff; border:none; padding:8px 18px; border-radius:4px; cursor:pointer; font-size:14px; margin-top:16px; }
+        .btn:hover { background:#28437c; }
+        .total { font-weight:bold; background:#f0f4fa; }
+        .messages { margin-bottom:16px; }
+        .messages li { list-style:none; padding:10px 14px; border-radius:4px; margin-bottom:8px; font-size:14px; }
+        .success { background:#e3f6e6; color:#1a6b2c; }
+        .error { background:#fdeaea; color:#a12626; }
+        .party-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+        .party-row label { width:160px; margin:0; font-weight:normal; }
+    </style>
+</head>
+<body>
+    <header><h1>Bincom Election Results System</h1></header>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'polling_unit_result' %}">Polling Unit Result</a>
+        <a href="{% url 'lga_summed_result' %}">LGA Summed Result</a>
+        <a href="{% url 'new_polling_unit_result' %}">Add New Result</a>
+    </nav>
+    <div class="container">
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

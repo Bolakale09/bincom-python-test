@@ -1,0 +1,28 @@
+{% extends 'results/base.html' %}
+{% block content %}
+<h2>LGA Summed Total Result</h2>
+<p>Select a Local Government to see the summed total of all its polling unit results (calculated live from polling unit data, not the pre-announced LGA table).</p>
+
+<form method="get">
+    <label for="lga_id">Local Government Area</label>
+    <select name="lga_id" id="lga_id" onchange="this.form.submit()">
+        <option value="">-- Select LGA --</option>
+        {% for lga in lgas %}
+        <option value="{{ lga.lga_id }}" {% if selected_lga == lga.lga_id|stringformat:"s" %}selected{% endif %}>{{ lga.lga_name }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+{% if lga_obj %}
+<h3>Summed Result for: {{ lga_obj.lga_name }}</h3>
+<table>
+    <tr><th>Party</th><th>Total Score</th></tr>
+    {% for r in summed_results %}
+    <tr><td>{{ r.party_abbreviation }}</td><td>{{ r.total_score }}</td></tr>
+    {% endfor %}
+    <tr class="total"><td>Total</td><td>{{ total_votes }}</td></tr>
+</table>
+{% elif selected_lga %}
+<p>No polling unit results found for this LGA yet.</p>
+{% endif %}
+{% endblock %}

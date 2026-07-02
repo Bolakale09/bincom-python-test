@@ -1,0 +1,44 @@
+{% extends 'results/base.html' %}
+{% block content %}
+<h2>Individual Polling Unit Result</h2>
+<p>Select LGA, Ward, and Polling Unit to view its announced result.</p>
+
+<form method="get">
+    <label for="lga_id">Local Government Area</label>
+    <select name="lga_id" id="lga_id" onchange="this.form.submit()">
+        <option value="">-- Select LGA --</option>
+        {% for lga in lgas %}
+        <option value="{{ lga.lga_id }}" {% if selected_lga == lga.lga_id|stringformat:"s" %}selected{% endif %}>{{ lga.lga_name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="ward_id">Ward</label>
+    <select name="ward_id" id="ward_id" onchange="this.form.submit()" {% if not selected_lga %}disabled{% endif %}>
+        <option value="">-- Select Ward --</option>
+        {% for ward in wards %}
+        <option value="{{ ward.uniqueid }}" {% if selected_ward == ward.uniqueid|stringformat:"s" %}selected{% endif %}>{{ ward.ward_name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="pu_id">Polling Unit</label>
+    <select name="pu_id" id="pu_id" onchange="this.form.submit()" {% if not selected_ward %}disabled{% endif %}>
+        <option value="">-- Select Polling Unit --</option>
+        {% for pu in polling_units %}
+        <option value="{{ pu.uniqueid }}" {% if selected_pu == pu.uniqueid|stringformat:"s" %}selected{% endif %}>{{ pu.polling_unit_name|default:pu.uniqueid }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+{% if polling_unit %}
+<h3>Result for: {{ polling_unit.polling_unit_name|default:polling_unit.uniqueid }}</h3>
+<table>
+    <tr><th>Party</th><th>Score</th></tr>
+    {% for r in results %}
+    <tr><td>{{ r.party_abbreviation }}</td><td>{{ r.party_score }}</td></tr>
+    {% endfor %}
+    <tr class="total"><td>Total</td><td>{{ total_votes }}</td></tr>
+</table>
+{% elif selected_ward %}
+<p>No results found for this polling unit, or none selected yet.</p>
+{% endif %}
+{% endblock %}

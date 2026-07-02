@@ -1,0 +1,10 @@
+{% extends 'results/base.html' %}
+{% block content %}
+<h2>Welcome</h2>
+<p>This system displays and manages election results for Delta State (state id: 25).</p>
+<ul>
+    <li><a href="{% url 'polling_unit_result' %}">View result for an individual polling unit</a></li>
+    <li><a href="{% url 'lga_summed_result' %}">View summed total result for an LGA</a></li>
+    <li><a href="{% url 'new_polling_unit_result' %}">Enter results for a new polling unit</a></li>
+</ul>
+{% endblock %}
